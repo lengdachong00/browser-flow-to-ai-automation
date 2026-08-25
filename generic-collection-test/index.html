@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>通用集合录制测试</title>
+  <style>
+    body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:850px;margin:40px auto;padding:0 20px;background:#f6f7f9;color:#202124}
+    h1{margin-bottom:8px}.hint{color:#5f6368;margin-bottom:26px}.card{background:white;border:1px solid #dadce0;border-radius:12px;padding:22px;margin:18px 0}
+    .editor{display:flex;gap:8px}.editor input{flex:1;padding:10px;border:1px solid #9aa0a6;border-radius:6px}.editor button,.done{padding:9px 16px;border:0;border-radius:6px;background:#1a73e8;color:white;cursor:pointer}
+    .members{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:38px}.chip{display:inline-flex;align-items:center;gap:7px;background:#e8f0fe;border-radius:18px;padding:7px 10px}
+    .chip button{border:0;background:transparent;cursor:pointer;font-size:16px}.status{margin-top:16px;color:#137333;font-weight:600}
+  </style>
+</head>
+<body>
+  <main aria-label="通用集合设置">
+    <h1>通用集合录制测试</h1>
+    <p class="hint">这是本地测试页，不包含任何广告平台逻辑。请只操作“邮件收件人”区域。</p>
+
+    <section class="card" aria-label="邮件收件人设置">
+      <h2>邮件收件人</h2>
+      <div class="members" aria-label="已选邮件收件人" data-collection="recipients"></div>
+      <div class="editor">
+        <label style="flex:1">添加邮件地址
+          <input aria-label="添加邮件地址" data-input="recipients" placeholder="name@example.com">
+        </label>
+        <button type="button" data-add="recipients">添加收件人</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="用户角色设置">
+      <h2>用户角色</h2>
+      <div class="members" aria-label="已选用户角色" data-collection="roles"></div>
+      <div class="editor">
+        <label style="flex:1">查找角色<input role="combobox" aria-label="查找角色" aria-controls="role-options" aria-expanded="false" data-candidate-input="roles" placeholder="输入角色名称"></label>
+      </div>
+      <div id="role-options" role="listbox" aria-label="可选用户角色" hidden></div>
+    </section>
+
+    <section class="card" aria-label="商品标签设置">
+      <h2>商品标签</h2>
+      <div class="members" aria-label="已选商品标签" data-collection="tags"></div>
+      <div class="editor">
+        <label style="flex:1">查找标签<input role="combobox" aria-label="查找标签" aria-expanded="false" data-row-input="tags" placeholder="输入标签名称"></label>
+      </div>
+      <div role="table" aria-label="标签搜索结果"><div role="rowgroup" id="tag-results"></div></div>
+    </section>
+
+    <button class="done" type="button" id="done">完成修改</button>
+    <div class="status" id="status" role="status"></div>
+  </main>
+  <script>
+    const state={recipients:["old@example.com"],roles:["普通用户"],tags:["旧标签"]};
+    function render(name){
+      const owner=document.querySelector(`[data-collection="${name}"]`);owner.innerHTML="";
+      for(const value of state[name]){
+        const chip=document.createElement("span");chip.className="chip";chip.setAttribute("role","listitem");chip.setAttribute("aria-label",value);
+        chip.append(document.createTextNode(value));
+        const remove=document.createElement("button");remove.type="button";remove.setAttribute("aria-label",`移除“${value}”`);remove.textContent="×";
+        remove.addEventListener("click",()=>{state[name]=state[name].filter(item=>item!==value);render(name)});chip.append(remove);owner.append(chip);
+      }
+    }
+    document.querySelectorAll("[data-add]").forEach(button=>button.addEventListener("click",()=>{
+      const name=button.dataset.add;const input=document.querySelector(`[data-input="${name}"]`);const value=input.value.trim();
+      if(value&&!state[name].includes(value)){state[name].push(value);input.value="";render(name)}
+    }));
+    document.querySelectorAll("input").forEach(input=>input.addEventListener("keydown",event=>{if(event.key==="Enter"&&input.dataset.input){event.preventDefault();document.querySelector(`[data-add="${input.dataset.input}"]`).click()}}));
+    const roleInput=document.querySelector('[data-candidate-input="roles"]');const roleList=document.querySelector('#role-options');const roleOptions=["审核员","管理员"];
+    roleInput.addEventListener("input",()=>{const query=roleInput.value.trim();roleList.innerHTML="";for(const value of roleOptions.filter(item=>item.includes(query))){const option=document.createElement("div");option.setAttribute("role","option");option.setAttribute("aria-label",value);option.textContent=value;option.addEventListener("click",()=>{if(!state.roles.includes(value))state.roles.push(value);roleInput.value="";roleList.hidden=true;roleInput.setAttribute("aria-expanded","false");render("roles")});roleList.append(option)}roleList.hidden=!query;roleInput.setAttribute("aria-expanded",query?"true":"false")});
+    const tagInput=document.querySelector('[data-row-input="tags"]');const tagResults=document.querySelector('#tag-results');const tagOptions=["新品","促销"];
+    tagInput.addEventListener("input",()=>{const query=tagInput.value.trim();tagResults.innerHTML="";for(const value of tagOptions.filter(item=>item.includes(query))){const row=document.createElement("div");row.setAttribute("role","row");const cell=document.createElement("span");cell.setAttribute("role","cell");cell.textContent=value;row.append(cell,document.createTextNode(" 可添加 "));const add=document.createElement("button");add.type="button";add.textContent="选择";add.setAttribute("aria-label","选择");add.addEventListener("click",()=>{if(!state.tags.includes(value))state.tags.push(value);tagInput.value="";tagResults.innerHTML="";tagInput.setAttribute("aria-expanded","false");render("tags")});row.append(add);tagResults.append(row)}tagInput.setAttribute("aria-expanded",query?"true":"false")});
+    document.querySelector("#done").addEventListener("click",()=>{document.querySelector("#status").textContent="修改完成：页面状态已更新，但没有发送或保存任何数据。"});
+    Object.keys(state).forEach(render);
+  </script>
+</body>
+</html>

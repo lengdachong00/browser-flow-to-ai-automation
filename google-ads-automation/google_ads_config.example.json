@@ -1,0 +1,22 @@
+{
+  "start_url": "https://ads.google.com/aw/campaigns",
+  "campaign_name": "",
+  "business_website": "",
+  "bidding_focus": "点击次数",
+  "location": "马来西亚",
+  "language": "简体中文",
+  "dataset": [],
+  "max_items": 1,
+  "campaign_draft_mode": "new",
+  "allow_remove_contact_goal": false,
+  "disable_networks": false,
+  "connection_mode": "cdp",
+  "cdp_url": "http://127.0.0.1:9223",
+  "profile_dir": "",
+  "chrome_executable": "",
+  "timeout_ms": 30000,
+  "ready_timeout_ms": 90000,
+  "manual_start": true,
+  "keep_browser_open": true,
+  "dry_run": true
+}

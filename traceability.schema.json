@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "businessRules", "sequenceMap", "evidenceConsumption"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "businessRules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "rule", "source", "implementation", "tests"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "rule": {"type": "string", "minLength": 1},
+          "source": {"enum": ["recording", "user-confirmed"]},
+          "implementation": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "tests": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "sequenceMap": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sequences", "disposition", "function", "action"],
+        "properties": {
+          "sequences": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}},
+          "disposition": {"enum": ["executed", "omitted"]},
+          "function": {"type": ["string", "null"]},
+          "action": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "evidenceConsumption": {
+      "type": "object",
+      "required": ["controlTransitions", "selectedCollectionEvidence"],
+      "properties": {
+        "controlTransitions": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+        "selectedCollectionEvidence": {"type": "array", "minItems": 1, "items": {"type": "object"}}
+      }
+    }
+  }
+}

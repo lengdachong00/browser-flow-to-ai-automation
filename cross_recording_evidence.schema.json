@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["format", "version", "comparisonMode", "sources", "summary", "matchedSteps", "supplementalMatches", "supplementalLocatorMatches", "ignoredUnmatchedSteps", "unmatchedSteps", "limitations"],
+  "properties": {
+    "format": {"const": "cross-recording-workflow-evidence"},
+    "version": {"const": 1},
+    "comparisonMode": {"const": "same-initial-state-same-data-same-goal"},
+    "sources": {
+      "type": "object",
+      "required": ["A", "B"],
+      "properties": {"A": {"type": "string"}, "B": {"type": "string"}}
+    },
+    "summary": {
+      "type": "object",
+      "required": ["matchedSteps", "unmatchedSteps", "stepsWithCrossRecordingLocator", "readyForGeneration"]
+    },
+    "matchedSteps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidenceStepId", "recordingSequences", "identity", "stableEvidence"],
+        "properties": {
+          "evidenceStepId": {"type": "string", "pattern": "^XR-A[0-9]+-B[0-9]+$"},
+          "stableEvidence": {
+            "type": "object",
+            "properties": {
+              "acceptedLocators": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["evidenceId"],
+                  "properties": {"evidenceId": {"type": "string", "minLength": 1}}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "supplementalMatches": {"type": "array"},
+    "supplementalLocatorMatches": {"type": "array"},
+    "ignoredUnmatchedSteps": {"type": "array"},
+    "unmatchedSteps": {"type": "array"},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  }
+}

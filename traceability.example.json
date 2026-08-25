@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "businessRules": [
+    {
+      "id": "terminal-boundary",
+      "rule": "Stop at the recorded terminal stage without saving or publishing",
+      "source": "user-confirmed",
+      "implementation": ["flow.run"],
+      "tests": ["tests.test_flow.FlowTests.test_stops_at_terminal"]
+    }
+  ],
+  "sequenceMap": [
+    {
+      "sequences": [1],
+      "disposition": "executed",
+      "function": "adapter.open_entry",
+      "action": "Click the verified entry control"
+    },
+    {
+      "sequences": [2],
+      "disposition": "omitted",
+      "function": null,
+      "action": "Recorded navigation noise",
+      "reason": "No business state change and explicitly classified as noise"
+    }
+  ],
+  "evidenceConsumption": {
+    "controlTransitions": [
+      {"sequences": [1], "status": "consumed", "consumer": "adapter.open_entry", "purpose": "post-action stage wait"}
+    ],
+    "selectedCollectionEvidence": [
+      {"sequences": [1], "status": "not-applicable", "reason": "step does not operate on a selected collection"}
+    ]
+  }
+}

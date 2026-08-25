@@ -1,0 +1,22 @@
+{
+  "start_url": "",
+  "dataset": "test",
+  "conversion_event": "购物",
+  "location": "巴基斯坦",
+  "destination_url": "",
+  "primary_text": "",
+  "headline": "",
+  "call_to_action": "玩游戏",
+  "image_folder": "",
+  "profile_dir": "browser-profile",
+  "connection_mode": "cdp",
+  "cdp_url": "http://127.0.0.1:9222",
+  "timeout_ms": 30000,
+  "slow_mo_ms": 700,
+  "viewport_width": 1600,
+  "viewport_height": 900,
+  "manual_start": true,
+  "keep_browser_open": true,
+  "upload_timeout_ms": 180000,
+  "popup_guard_enabled": true
+}

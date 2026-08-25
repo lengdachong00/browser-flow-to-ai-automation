@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "example-selected-item",
+      "scope": "example-platform/example-component",
+      "locator": "role=listitem > role=button[name='Remove {value}']",
+      "verifiedBy": "real-browser-regression",
+      "verifiedAt": "2026-08-13T00:00:00Z",
+      "evidence": "diagnostic package identifier or regression report path",
+      "variants": []
+    }
+  ]
+}

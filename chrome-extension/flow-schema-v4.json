@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:business-web-flow-capture:schema:v4",
+  "title": "Business Web Flow Capture v4",
+  "type": "object",
+  "required": ["format", "version", "encoding", "metadata", "quality", "privacy", "steps"],
+  "properties": {
+    "format": { "const": "business-web-flow-capture" },
+    "version": { "const": 4 },
+    "encoding": { "const": "utf-8" },
+    "metadata": { "type": "object" },
+    "businessConfirmations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic", "target", "answer", "stepSequences", "source"],
+        "properties": {
+          "topic": { "type": "string", "minLength": 1 },
+          "target": { "type": "string", "minLength": 1 },
+          "answer": { "type": "string", "minLength": 1 },
+          "stepSequences": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } },
+          "source": { "const": "user-option-at-export" }
+        }
+      }
+    },
+    "quality": { "type": "object" },
+    "privacy": { "type": "object" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "order", "sequence", "action", "intent", "element"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "order": { "type": "integer", "minimum": 1 },
+          "sequence": { "type": "integer", "minimum": 1 },
+          "action": { "type": "string", "minLength": 1 },
+          "intent": { "type": "string", "minLength": 1 },
+          "controlTransitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind", "control"],
+              "properties": {
+                "kind": { "enum": ["appeared", "disappeared", "state-changed", "conditional-field-appeared", "conditional-field-disappeared"] },
+                "control": { "type": "object" },
+                "before": { "type": "object" },
+                "after": { "type": "object" }
+              }
+            }
+          },
+          "selectedCollectionEvidence": {
+            "type": "object",
+            "required": ["before", "after", "changed", "source"],
+            "properties": {
+              "before": { "type": "array", "items": { "type": "object" } },
+              "after": { "type": "array", "items": { "type": "object" } },
+              "changed": { "type": "boolean" },
+              "source": { "type": "string", "minLength": 1 }
+            }
+          },
+          "locatorEvidence": {
+            "type": "object",
+            "required": ["evaluated", "accepted", "rejected", "hasUniqueVerifiedLocator", "requiresScope", "scopeChain", "scopedStrategies", "localStructure"],
+            "properties": {
+              "evaluated": { "type": "array", "items": { "type": "object" } },
+              "accepted": { "type": "array", "items": { "type": "object" } },
+              "rejected": { "type": "array", "items": { "type": "object" } },
+              "hasUniqueVerifiedLocator": { "type": "boolean" },
+              "requiresScope": { "type": "boolean" },
+              "scopeChain": { "type": "array", "items": { "type": "object" } },
+              "scopedStrategies": { "type": "array", "items": { "type": "object" } },
+              "localStructure": { "type": "object" }
+            }
+          },
+          "stateContract": {
+            "type": "object",
+            "required": ["schemaVersion", "businessIntent", "successState", "risk", "eventRange"],
+            "properties": {
+              "schemaVersion": { "const": 1 },
+              "businessIntent": { "type": "string", "minLength": 1 },
+              "preconditions": { "type": "array", "items": { "type": "string" } },
+              "successState": {
+                "type": "object",
+                "required": ["description", "authoritativeEvidence"],
+                "properties": {
+                  "description": { "type": "string", "minLength": 1 },
+                  "authoritativeEvidence": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+                }
+              },
+              "acceptableVariants": { "type": "array", "items": { "type": "string" } },
+              "risk": {
+                "type": "object",
+                "required": ["level", "safeToRetry", "requiresHumanConfirmation"],
+                "properties": {
+                  "level": { "enum": ["none", "reversible", "side-effect", "high-risk"] },
+                  "safeToRetry": { "type": "boolean" },
+                  "requiresHumanConfirmation": { "type": "boolean" }
+                }
+              },
+              "eventRange": {
+                "type": "object",
+                "required": ["start", "end"],
+                "properties": {
+                  "start": { "type": "integer", "minimum": 1 },
+                  "end": { "type": "integer", "minimum": 1 }
+                }
+              },
+              "generated": {
+                "type": "object",
+                "properties": {
+                  "source": { "const": "recorder-observation" },
+                  "confidence": { "enum": ["high", "medium", "low"] },
+                  "requiresBusinessConfirmation": { "type": "boolean" }
+                }
+              },
+              "evidenceModel": {
+                "type": "object",
+                "required": ["observedFacts", "inferences", "businessQuestions", "confirmationStatus"],
+                "properties": {
+                  "observedFacts": { "type": "array", "items": { "type": "string" } },
+                  "inferences": { "type": "array", "items": { "type": "string" } },
+                  "businessQuestions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["topic", "reason", "options"],
+                      "properties": {
+                        "topic": { "type": "string", "minLength": 1 },
+                        "reason": { "type": "string", "minLength": 1 },
+                        "options": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+                        "userAnswer": { "type": "string", "minLength": 1 },
+                        "derivedFrom": { "type": "string", "minLength": 1 }
+                      }
+                    }
+                  },
+                  "confirmationStatus": { "enum": ["unconfirmed", "not-required", "user-confirmed"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

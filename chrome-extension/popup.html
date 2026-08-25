@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>网页业务流程采集器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header><div><h1>网页业务流程采集器 v0.41.5</h1><p id="statusText">未开始</p></div><span id="statusDot" class="dot idle"></span></header>
+
+    <section class="metadata">
+      <input id="flowName" placeholder="流程名称，例如：创建第一条广告">
+      <textarea id="stageNote" rows="2" placeholder="阶段说明，例如：从广告组设置完成后开始"></textarea>
+    </section>
+
+    <section class="actions">
+      <button id="start" class="primary">开始新采集</button><button id="pause">暂停</button>
+      <button id="resume">继续</button><button id="stop">结束采集</button>
+    </section>
+
+    <section class="quality-card">
+      <div><span>原始事件</span><strong id="rawCount">0</strong></div>
+      <div><span>有效步骤</span><strong id="count">0</strong></div>
+      <div><span>已清理</span><strong id="removedCount">0</strong></div>
+    </section>
+    <div class="tool-row">
+      <button id="clean" class="clean">✨ 智能整理</button>
+      <button id="addBusiness">＋ 添加业务节点</button>
+    </div>
+    <p id="collectorResult" class="result"></p>
+
+    <section id="steps" class="steps"></section>
+
+    <details class="replay-panel">
+      <summary>辅助验证与回放（非核心）</summary>
+      <p>用于快速检查定位器，不代表最终脚本质量。</p>
+      <button id="preview" class="preview">只高亮验证</button>
+      <div class="run-row"><button id="run" class="run">实际回放</button><button id="stopReplay" class="stop-replay">停止</button></div>
+      <label class="speed-label">速度 <select id="replaySpeed"><option value="350">标准</option><option value="800" selected>保守</option><option value="1500">观察</option></select></label>
+      <label class="follow-label"><input id="autoFollow" type="checkbox" checked> 跟随当前步骤</label>
+      <p id="previewResult" class="result"></p>
+      <section id="replayProgress" class="replay-progress idle"><div class="progress-head"><strong id="progressTitle">尚未回放</strong><span id="progressElapsed"></span></div><div id="progressTarget" class="progress-target">—</div><div id="progressReason" class="progress-reason">—</div></section>
+    </details>
+
+    <details class="logs-panel"><summary>诊断日志 <span id="logCount">0</span></summary><div class="log-actions"><button id="refreshLogs">刷新</button><button id="copyLogs">复制</button></div><pre id="logs"></pre></details>
+    <footer><button id="clear" class="danger">清空</button><button id="export" class="primary">导出高质量 JSON</button></footer>
+    <p id="exportResult" class="result export-result"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "entries"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "scope", "locator", "verifiedBy", "verifiedAt", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "scope": {"type": "string", "minLength": 1},
+          "locator": {"type": "string", "minLength": 1},
+          "verifiedBy": {"enum": ["real-browser-diagnostic", "real-browser-regression"]},
+          "verifiedAt": {"type": "string", "format": "date-time"},
+          "evidence": {"type": "string", "minLength": 1},
+          "variants": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

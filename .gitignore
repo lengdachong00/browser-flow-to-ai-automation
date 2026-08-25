@@ -1,0 +1,54 @@
+# Local workspace directories
+/work/
+/outputs/
+/.test-tmp/
+
+# Locally generated workflow candidates and field-test packages
+/facebook_ads_generated_candidate/
+/google_ads_search_campaign_candidate/
+/google_ads_search_campaign_workflow/
+/google_ads_search_campaign_workflow_v034_test/
+/google_ads_search_campaign_workflow_v035_test/
+/google_ads_v0415_candidate/
+/google_ads_v0415_business_confirmations.json
+/HANDOFF.md
+/HANDOFF.html
+/workflow_catalog.local.json
+
+# Keep previously released tracked artifacts, but do not add local build archives
+/release-artifacts/*.zip
+
+# Account-specific runtime state
+**/browser-profile/
+**/user-data/
+**/profiles/
+**/Default/
+**/config.local.json
+**/config.private.json
+**/google_ads_config.json
+**/.env
+**/.env.*
+
+# Runtime output and diagnostics
+**/screenshots/
+**/logs/
+**/diagnostics/
+**/*.log
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.webp
+
+# Python and test artifacts
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/test-data/
+**/test-assets/
+**/fixtures/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

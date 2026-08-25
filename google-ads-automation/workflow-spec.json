@@ -1,0 +1,133 @@
+{
+  "$schema": "urn:automation-workflow-spec:v1",
+  "id": "google_ads_search_campaign_draft",
+  "version": "0.1.0",
+  "platform": "google_ads",
+  "title": "Google Ads 搜索广告系列草稿",
+  "sourceRecording": {
+    "format": "business-web-flow-capture",
+    "version": 4,
+    "file": "业务流程采集-v4-2026-08-12T03-06-09-981Z.json"
+  },
+  "evidenceLimitations": [
+    "metadata.flowName 为空",
+    "metadata.stageNote 为空",
+    "version 4 文件未包含 stateContract",
+    "录制终点只证明已到达关键字和广告阶段，不证明草稿保存、发布或投放成功"
+  ],
+  "assumptions": [
+    "默认只创建新的广告系列草稿，不继续或修改已有草稿",
+    "保持 AI Max 与未录制设置的页面当前值",
+    "成功后停在关键字和广告阶段，预算、发布、付款和验证均留给人工"
+  ],
+  "intentGraph": [
+    {"stage": "campaign_goal", "precondition": "广告系列列表可见且用户已登录", "postcondition": "潜在客户目标与搜索类型已选择", "risk": "creates_draft"},
+    {"stage": "identity_and_bid", "precondition": "搜索广告系列基础表单可见", "postcondition": "配置中的名称、网站和出价目标已生效", "risk": "mutates_draft"},
+    {"stage": "campaign_settings", "precondition": "广告系列设置主表单可见", "postcondition": "配置地点已包括且只保留目标语言", "risk": "mutates_draft"},
+    {"stage": "keywords_and_ads", "precondition": "AI Max 阶段可见", "postcondition": "关键字和广告标题可见并停止", "risk": "none_after_boundary"}
+  ],
+  "componentModel": {
+    "location": {"operation": "ensure_included", "authoritativeState": "主表单已加入地点行显示目标地点和包括状态"},
+    "language": {"operation": "ensure_only_selected", "authoritativeState": "目标语言移除按钮存在、英语移除按钮不存在、候选层关闭"},
+    "wizard": {"operation": "advance_when_target_stage_absent", "authoritativeState": "阶段标题或等价主区域文本可见"}
+  },
+  "platformAdapter": {
+    "scopeOrder": ["main form or dialog", "component card", "semantic role and accessible name"],
+    "preferredLocators": ["get_by_role", "get_by_label", "get_by_text"],
+    "fallbackPolicy": "只使用录制中可解释的语义变体；不使用坐标、绝对 XPath 或易变 DOM 层级"
+  },
+  "boundary": {
+    "allowedSideEffects": [
+      "create_new_campaign_draft",
+      "set_campaign_draft_fields"
+    ],
+    "forbiddenSideEffects": [
+      "publish",
+      "budget_confirmation",
+      "payment",
+      "delete_existing_campaign_or_draft"
+    ],
+    "successBoundary": "reached_keyword_and_ad_stage"
+  },
+  "draftPolicy": {
+    "mode": "new_only",
+    "whenExistingDraftDetected": "create_new_draft",
+    "neverModifyExistingDraft": true
+  },
+  "manualConfirmation": [
+    "publish",
+    "budget",
+    "payment",
+    "account_verification",
+    "policy_or_account_restriction"
+  ],
+  "inputPolicy": {
+    "allTypedValuesMustComeFromConfig": true,
+    "forbiddenHardcodedBusinessInputs": true,
+    "requiredConfigKeys": [
+      "campaign_name",
+      "business_website",
+      "bidding_focus",
+      "location",
+      "language"
+    ],
+    "futureTypedInputRule": "Every new text, number, URL, keyword, ad copy, asset path, audience value or search value entered into the page must be introduced as a named configurable field before code is generated."
+  },
+  "requiredState": {
+    "campaignType": "search",
+    "location": {
+      "include": ["马来西亚"],
+      "exclude": [],
+      "authoritativeEvidence": [
+        "主表单的已加入地点列表中存在马来西亚",
+        "该地点的状态为包括，而不是仅出现在搜索框或建议列表"
+      ]
+    },
+    "languages": {
+      "only": ["简体中文"],
+      "removeDefaults": ["英语"],
+      "authoritativeEvidence": [
+        "移除简体中文按钮或等价已选 chip 存在",
+        "移除英语按钮或等价已选 chip 不存在",
+        "语言候选层关闭，aria-expanded=false 或 listbox 不可见"
+      ]
+    }
+  },
+  "failurePolicy": {
+    "accountRestricted": "stop_and_request_manual_handling",
+    "policyNotice": "stop_and_request_manual_handling",
+    "loginOrVerification": "stop_and_request_manual_handling",
+    "missingRequiredField": "fail_without_side_effect",
+    "missingOptionalField": "skip_only_if_explicitly_declared_optional"
+  },
+  "businessSteps": [
+    {
+      "id": "campaign:create-search-draft",
+      "sourceEventRange": {"start": 1, "end": 17},
+      "goal": "创建新的搜索广告系列草稿并填写广告系列基础信息",
+      "safeToRetry": false,
+      "completion": "已进入广告系列设置阶段"
+    },
+    {
+      "id": "location:include-only",
+      "sourceEventRange": {"start": 18, "end": 19},
+      "goal": "仅包含配置中的地点",
+      "safeToRetry": false,
+      "completion": "已加入地点列表只包含 config.location，且状态为包括"
+    },
+    {
+      "id": "language:ensure-only-selected",
+      "sourceEventRange": {"start": 21, "end": 27},
+      "goal": "移除默认英语，仅保留配置中的简体中文，并收起候选层",
+      "safeToRetry": false,
+      "completion": "目标语言 chip 存在、英语 chip 不存在、候选层关闭"
+    },
+    {
+      "id": "campaign:reach-keywords-and-ads",
+      "sourceEventRange": {"start": 28, "end": 31},
+      "goal": "进入关键字和广告阶段后停止",
+      "safeToRetry": false,
+      "completion": "关键字和广告阶段标题可见，且未执行发布、预算确认或付款"
+    }
+  ]
+}

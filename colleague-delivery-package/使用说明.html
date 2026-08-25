@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FB 广告自动化｜小白使用说明</title>
+  <style>
+    :root{--navy:#16324f;--blue:#2878c8;--pale:#eef5fb;--ink:#243447;--muted:#667085;--green:#e9f7ef;--yellow:#fff4ce;--red:#fdecec;--line:#d9e2ec}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f7fa;color:var(--ink);font:16px/1.7 "Microsoft YaHei","PingFang SC",sans-serif}
+    header{background:linear-gradient(135deg,#142d4c,#2878c8);color:white;padding:52px 24px 46px}.wrap{max-width:1040px;margin:auto}.kicker{font-size:14px;letter-spacing:.14em;opacity:.82}.hero h1{font-size:40px;line-height:1.2;margin:10px 0}.hero p{max-width:720px;font-size:18px;opacity:.9}
+    nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 12px #102a4310}.nav{display:flex;gap:18px;overflow:auto;padding:11px 20px}.nav a{white-space:nowrap;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px}
+    main{padding:26px 20px 70px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin:18px 0;box-shadow:0 6px 20px #102a430b}h2{color:var(--navy);font-size:25px;margin:0 0 16px}h3{color:var(--blue);font-size:18px;margin:22px 0 8px}.lead{font-size:18px}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:0 0 18px 54px;min-height:42px}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:800}
+    .note{border-left:5px solid #d8a500;background:var(--yellow);padding:14px 17px;border-radius:8px;margin:16px 0}.safe{border-left-color:#24905d;background:var(--green)}.danger{border-left-color:#c43b3b;background:var(--red)}
+    code,pre{font-family:Consolas,monospace}pre{position:relative;background:#12263a;color:#f1f6fa;padding:18px 20px;border-radius:10px;overflow:auto;line-height:1.5}.copy{position:absolute;right:10px;top:10px;border:0;border-radius:7px;padding:6px 10px;cursor:pointer;background:#dcecff;color:#174b7a;font-weight:700}
+    table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}th{background:var(--pale);color:var(--navy)}.check li{margin:8px 0}.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--pale);color:var(--blue);font-weight:700;font-size:13px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.quick div{border:1px solid var(--line);border-radius:10px;padding:14px}.quick b{display:block;color:var(--blue);font-size:21px}footer{text-align:center;color:var(--muted);padding:28px}
+    @media(max-width:720px){.hero h1{font-size:30px}.card{padding:22px 18px}.quick{grid-template-columns:1fr}}
+    @media print{nav,.copy{display:none}body{background:white}.card{box-shadow:none;break-inside:avoid}header{padding:25px}.hero h1{font-size:30px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap hero"><div class="kicker">内部操作手册</div><h1>FB 广告自动化脚本</h1><p>给第一次接触 Python 和自动化的同事。照着页面操作即可，不需要理解代码。</p></div></header>
+<nav><div class="wrap nav"><a href="#deliver">交付安全</a><a href="#first">第一次使用</a><a href="#daily">每天运行</a><a href="#images">图片规则</a><a href="#control">暂停与继续</a><a href="#trouble">故障处理</a></div></nav>
+<main class="wrap">
+  <section class="card"><span class="pill">最短操作</span><h2>以后每天只需要双击</h2><div class="quick"><div><b>1</b>双击“一键启动.cmd”</div><div><b>2</b>进入正确测试页面并按 Enter</div><div><b>3</b>等待任务完成，浏览器会继续保留</div></div></section>
+
+  <section id="deliver" class="card"><h2>交付安全</h2><div class="note danger"><strong>禁止复制 browser-profile。</strong>它可能包含原使用人的 Facebook 登录 Cookie 和个人会话。每位同事都应在自己的电脑上登录自己的账号。</div><ul class="check"><li>交付包不应包含 browser-profile、screenshots、__pycache__、日志文件。</li><li>不要把密码、验证码、Cookie 或恢复码写进配置。</li><li>第一次使用前，确认广告账户网址、数据集、地区和落地页属于当前任务。</li></ul></section>
+
+  <section id="first" class="card"><h2>第一次使用</h2><ol class="steps"><li>安装 Python 3.11 或 3.12。安装时勾选 <strong>Add Python to PATH</strong>。</li><li>解压交付包，不要直接在 ZIP 压缩包里运行。</li><li>双击 <strong>一键启动.cmd</strong>。</li><li>第一次会自动安装运行组件，需要保持网络连接，可能等待几分钟。</li><li>按窗口提示输入广告账户网址、数据集、地区、落地页和图片文件夹。</li><li>Chromium 打开后，手动登录 Facebook；登录状态以后会保留。</li></ol><div class="note">输入错了可双击 <strong>重新配置.cmd</strong>，不需要手工修改 JSON。</div></section>
+
+  <section id="daily" class="card"><h2>每天运行</h2><ol class="steps"><li>双击 <strong>一键启动.cmd</strong>。</li><li>脚本会连接已经打开的常驻 Chromium；如果浏览器没开，会自动启动。</li><li>手动进入广告管理工具的正确测试起点。</li><li>回到黑色命令窗口，在“准备好后按 Enter”的位置按 Enter。</li><li>脚本运行时不要同时手动点击 Facebook 页面。</li><li>任务结束后脚本断开，但 Chromium、标签页和登录状态继续保留。</li></ol></section>
+
+  <section id="images" class="card"><h2>图片文件夹规则</h2><table><thead><tr><th>正确</th><th>错误</th><th>说明</th></tr></thead><tbody><tr><td>1.png、2.jpg、3.webp</td><td>图1.png、abc.jpg</td><td>文件名必须是纯数字。</td></tr><tr><td>1.png、2.png、10.png</td><td>1.jpg 与 1.png 同时存在</td><td>同一编号只能有一个文件。</td></tr><tr><td>JPG/JPEG/PNG/WebP</td><td>PSD、ZIP、视频</td><td>只放支持的图片格式。</td></tr></tbody></table><div class="note safe">广告名称等于图片编号；图片有 3 张，最终应正好生成 3 条广告。</div></section>
+
+  <section id="control" class="card"><h2>运行中暂停、继续和停止</h2><table><thead><tr><th>输入</th><th>作用</th></tr></thead><tbody><tr><td><strong>p + Enter</strong></td><td>当前动作完成后暂停。</td></tr><tr><td><strong>r + Enter</strong></td><td>从暂停位置继续。</td></tr><tr><td><strong>q + Enter</strong></td><td>安全停止任务。</td></tr><tr><td><strong>Ctrl+C</strong></td><td>强制结束，仅在 q 无响应时使用。</td></tr></tbody></table><div class="note">上传过程中按 p 不会强行截断上传，而是在当前动作结束后暂停。</div></section>
+
+  <section class="card"><h2>脚本已经包含的保护</h2><ul><li>等待元素真正出现和可点击。</li><li>数据集区域缺失时刷新重试。</li><li>自动滚动 Facebook 内部编辑区域。</li><li>等待图片上传完成后再点击“下一页”。</li><li>已经选择“玩游戏”等目标值时自动跳过。</li><li>复制完成后等待自动进入副本，不多点广告行。</li><li>只在还有下一张图片时复制，避免多出一条广告。</li><li>安全弹窗守卫处理“以后再说、暂不、知道了、跳过”等提示。</li></ul><div class="note danger">支付、预算、发布、政策、验证、权限和删除类弹窗不会自动确认，应暂停并交给负责人。</div></section>
+
+  <section id="trouble" class="card"><h2>故障处理</h2><table><thead><tr><th>现象</th><th>怎么做</th></tr></thead><tbody><tr><td>提示找不到常驻 Chromium</td><td>重新双击“一键启动.cmd”。</td></tr><tr><td>找不到地区或无法滚动</td><td>输入 p 暂停，截图页面与命令窗口。</td></tr><tr><td>图片没有上传</td><td>检查图片路径、格式、编号及是否损坏。</td></tr><tr><td>出现验证码或账号验证</td><td>立即暂停，人工处理，禁止自动绕过。</td></tr><tr><td>出现政策、预算或付款提示</td><td>立即暂停，交给账号负责人确认。</td></tr><tr><td>脚本报错退出</td><td>将最新的 diagnostics\日期-时间 目录整体压缩后交给维护人员或 AI。</td></tr></tbody></table><h3>联系维护人员时提供</h3><ul><li>最新的完整 diagnostics 目录，分享前人工检查其中截图。</li><li>黑色命令窗口中的完整报错文字。</li><li>当时正在处理第几张图片、广告名是什么。</li><li>是否出现弹窗、加载圈、验证或政策提示。</li></ul></section>
+
+  <section class="card"><h2>账号安全</h2><div class="note danger"><strong>自动化不能保证绝对不会触发平台风控。</strong>不要尝试通过“模拟真人”绕过检测，应控制频率并遵守 Meta 规则。</div><ul><li>保持默认操作间隔，不要为了提速随意调小。</li><li>不要多台电脑同时高频操作同一个广告账号。</li><li>大批量任务应分批执行并人工检查。</li><li>发布、预算、付款和政策确认保留人工操作。</li></ul></section>
+</main>
+<footer>FB 广告自动化 · 内部使用 · 请勿外传账号资料</footer>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='复制';b.onclick=()=>navigator.clipboard.writeText(p.innerText.replace('复制',''));p.appendChild(b)})</script>
+</body></html>

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Platform-neutral browser workflow IR experiment",
+  "type": "object",
+  "required": ["version", "operations"],
+  "properties": {
+    "version": {"const": 1},
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "operation", "target"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "operation": {"enum": ["click-in-scope", "ensure-control-state", "fill-from-config", "set-exact-collection", "verify-stage"]},
+          "scope": {"$ref": "#/$defs/locator"},
+          "scopeAnchor": {"$ref": "#/$defs/locator"},
+          "target": {"$ref": "#/$defs/locator"},
+          "desiredState": {"enum": ["checked", "unchecked"]},
+          "configKey": {"type": "string", "minLength": 1},
+          "revealByScrolling": {"type": "boolean"},
+          "revealEvidence": {"type": "string"},
+          "mutationOrder": {"enum": ["add-before-remove", "remove-before-add"]},
+          "evidence": {
+            "type": "object",
+            "required": ["selectedItem", "removeControl", "input"],
+            "properties": {
+              "selectedItem": {"$ref": "#/$defs/locator"},
+              "removeControl": {"$ref": "#/$defs/locator"},
+              "input": {"$ref": "#/$defs/locator"},
+              "candidate": {"$ref": "#/$defs/locator"},
+              "candidateScope": {"$ref": "#/$defs/locator"},
+              "addControl": {"$ref": "#/$defs/locator"},
+              "addControlOwner": {"enum": ["collection", "candidate"]}
+              ,"inputOwner": {"enum": ["collection", "page"]}
+              ,"closeCandidateOverlay": {"type": "boolean"}
+              ,"openControl": {"$ref": "#/$defs/locator"}
+              ,"containerAnchor": {"$ref": "#/$defs/locator"}
+            }
+          },
+          "risk": {"enum": ["read-only", "reversible", "side-effect"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "locator": {
+      "type": "object",
+      "required": ["name"],
+      "oneOf": [
+        {"required": ["role"], "not": {"required": ["by"]}},
+        {"properties": {"by": {"const": "aria-label"}}, "required": ["by"], "not": {"required": ["role"]}}
+      ],
+      "properties": {
+        "role": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "by": {"enum": ["aria-label"]},
+        "exact": {"type": "boolean"},
+        "leaf": {"type": "boolean"},
+        "compositeNameMayRepeat": {"type": "boolean"},
+        "businessAnchor": {"type": "boolean"},
+        "formLabelAnchor": {"type": "boolean"},
+        "operationNameMayAppendValue": {"type": "boolean"},
+        "evidenceId": {"type": "string"}
+      }
+    }
+  }
+}

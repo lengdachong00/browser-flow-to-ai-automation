@@ -1,0 +1,2 @@
+class FakeLocator:
+    pass

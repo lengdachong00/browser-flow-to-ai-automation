@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "workflows": [
+    {
+      "id": "facebook_ads",
+      "name": "Facebook Ads 自动创建广告",
+      "script": "colleague-delivery-package/fb_ads_flow.py",
+      "default_config": "colleague-delivery-package/config.json"
+    },
+    {
+      "id": "google_ads",
+      "name": "Google Ads 原有自动化流程",
+      "script": "google-ads-automation/google_ads_one_click.py",
+      "default_config": "google-ads-automation/google_ads_config.json"
+    }
+  ]
+}
